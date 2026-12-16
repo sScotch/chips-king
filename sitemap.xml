@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://kingchips.ru/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://kingchips.ru/images/chips-king-poster.jpg</image:loc>
+      <image:title>Король Чипс I на золотом троне</image:title>
+      <image:caption>Кот Чипс в короне и королевской мантии на троне, подданные и огромная страна</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://kingchips.ru/images/chips-cat-pc.jpg</image:loc>
+      <image:title>Кот Чипс на системном блоке</image:title>
+      <image:caption>Настоящий Чипс лежит на тёплом системном блоке с подсветкой</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://kingchips.ru/images/chips-king-throne.jpg</image:loc>
+      <image:title>Чипс I принимает присягу на тронном балконе</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://kingchips.ru/images/chips-kingdom.jpg</image:loc>
+      <image:title>Страна Чипса с высоты дворцового балкона</image:title>
+    </image:image>
+  </url>
+</urlset>
