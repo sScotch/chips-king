@@ -12,7 +12,8 @@
   - `chips-king-poster.jpg` — королевский портрет (1344×756);
   - `chips-king-throne.jpg` — иллюстрация для главной новости;
   - `chips-cat-pc.jpg` — настоящее фото Чипса на системном блоке;
-  - `chips-kingdom.jpg` — вид на страну Чипса.
+  - `chips-kingdom.jpg` — вид на страну Чипса;
+  - `chips-king-shrimp.jpg` — фото для новости «Король креветится».
 - `og-image.jpg` — обложка 1200×630 для соцсетей и мессенджеров.
 - `favicon.ico`, `favicon.svg`, `favicon-32x32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` — иконки сайта.
 - `site.webmanifest` — манифест сайта.
