@@ -10,10 +10,14 @@
   <meta name="author" content="Королевство Чипса">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="https://kingchips.ru/">
+  <link rel="alternate" hreflang="ru" href="https://kingchips.ru/">
+  <link rel="alternate" hreflang="en" href="https://kingchips.ru/en/">
+  <link rel="alternate" hreflang="x-default" href="https://kingchips.ru/">
 
-  <!-- Open Graph / соцсети -->
+  <!-- Open Graph / social sharing -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
   <meta property="og:site_name" content="Королевство Чипса">
   <meta property="og:title" content="Кот Чипс I — великий король огромной страны">
   <meta property="og:description" content="Официальный сайт кота Чипса I: королевский портрет, хроники двора, указы и новости Тронограда.">
@@ -30,17 +34,17 @@
   <meta name="twitter:image" content="https://kingchips.ru/og-image.jpg">
   <meta name="twitter:image:alt" content="Кот Чипс в короне на золотом троне, подданные и огромная страна">
 
-  <!-- Иконки и манифест -->
-  <link rel="icon" href="favicon.ico" sizes="any">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="favicon-32x32.png" type="image/png" sizes="32x32">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="manifest" href="site.webmanifest">
+  <!-- Icons & manifest -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
 
-  <!-- Ускорение загрузки главного изображения (LCP) -->
-  <link rel="preload" as="image" href="images/chips-king-poster.jpg" fetchpriority="high">
+  <!-- LCP preload -->
+  <link rel="preload" as="image" href="/images/chips-king-poster.jpg" fetchpriority="high">
 
-  <!-- Микроразметка Schema.org -->
+  <!-- Schema.org structured data -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -50,14 +54,19 @@
         "@id": "https://kingchips.ru/#website",
         "url": "https://kingchips.ru/",
         "name": "Королевство Чипса",
-        "alternateName": ["KingChips", "Король Чипс"],
+        "alternateName": [
+          "KingChips",
+          "Король Чипс"
+        ],
         "description": "Официальный сайт кота Чипса I — великого короля огромной страны: королевский портрет, хроники двора, указы и новости Тронограда.",
         "inLanguage": "ru-RU",
-        "publisher": { "@id": "https://kingchips.ru/#publisher" }
+        "publisher": {
+          "@id": "https://kingchips.ru/#organization"
+        }
       },
       {
         "@type": "Organization",
-        "@id": "https://kingchips.ru/#publisher",
+        "@id": "https://kingchips.ru/#organization",
         "name": "Королевство Чипса",
         "url": "https://kingchips.ru/",
         "logo": {
@@ -66,7 +75,9 @@
           "width": 512,
           "height": 512
         },
-        "sameAs": ["https://github.com/sScotch/chips-king"]
+        "sameAs": [
+          "https://github.com/sScotch/chips-king"
+        ]
       },
       {
         "@type": "WebPage",
@@ -74,10 +85,16 @@
         "url": "https://kingchips.ru/",
         "name": "Кот Чипс I — великий король огромной страны | KingChips",
         "description": "Официальный сайт кота Чипса I — великого короля огромной страны: королевский портрет, хроники двора, указы и новости Тронограда.",
-        "isPartOf": { "@id": "https://kingchips.ru/#website" },
+        "isPartOf": {
+          "@id": "https://kingchips.ru/#website"
+        },
         "inLanguage": "ru-RU",
-        "primaryImageOfPage": { "@id": "https://kingchips.ru/#poster" },
-        "image": { "@id": "https://kingchips.ru/#poster" },
+        "primaryImageOfPage": {
+          "@id": "https://kingchips.ru/#poster"
+        },
+        "image": {
+          "@id": "https://kingchips.ru/#poster"
+        },
         "datePublished": "2026-12-16",
         "dateModified": "2026-12-17",
         "about": {
@@ -182,6 +199,7 @@
       align-items: center;
       gap: 10px;
       justify-self: start;
+      white-space: nowrap;
       color: var(--gold-hi);
       font-family: var(--serif);
       font-size: 14px;
@@ -222,10 +240,57 @@
       border-color: var(--gold);
     }
 
+    .topbar-side {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      justify-self: end;
+    }
+
     .topbar-note {
       margin: 0;
-      justify-self: end;
       text-align: right;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      flex: none;
+      padding: 2px;
+      border: 1px solid rgba(227, 180, 95, .34);
+      border-radius: 999px;
+      background: rgba(227, 180, 95, .055);
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: .12em;
+    }
+
+    .lang-switch a,
+    .lang-switch .lang-current {
+      display: inline-grid;
+      place-items: center;
+      min-width: 30px;
+      padding: 6px 8px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+
+    .lang-switch a {
+      color: #d9c8a8;
+      transition: color .2s ease, background .2s ease;
+    }
+
+    .lang-switch a:hover {
+      color: var(--gold-hi);
+      background: rgba(227, 180, 95, .12);
+    }
+
+    .lang-switch .lang-current {
+      color: #271604;
+      background: linear-gradient(180deg, #fae3a8 0%, #dca851 56%, #b9802d 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5);
     }
 
     /* ── Заголовок ──────────────────────────────────── */
@@ -455,7 +520,8 @@
 
     .btn:focus-visible,
     .brand:focus-visible,
-    .topnav a:focus-visible {
+    .topnav a:focus-visible,
+    .lang-switch a:focus-visible {
       outline: 2px solid var(--gold-hi);
       outline-offset: 3px;
     }
@@ -1057,11 +1123,28 @@
       .news-decree { grid-column: 1 / -1; }
     }
 
-    @media (max-width: 960px) {
-      .topbar { grid-template-columns: 1fr auto; }
-      .topnav { justify-self: end; }
+    @media (max-width: 1040px) {
+      .topbar {
+        grid-template-columns: 1fr auto auto;
+        gap: 12px 16px;
+      }
+      .topnav {
+        gap: 18px;
+        justify-self: end;
+      }
       .topbar-note { display: none; }
+    }
 
+    @media (max-width: 900px) {
+      .lang-switch { letter-spacing: .08em; }
+    }
+
+    @media (max-width: 700px) {
+      .topbar { grid-template-columns: 1fr auto; }
+      .topnav { display: none; }
+    }
+
+    @media (max-width: 960px) {
       .poster-meta {
         flex-direction: column;
         align-items: flex-start;
@@ -1088,10 +1171,11 @@
       .page { padding: 12px 14px 34px; }
 
       .topbar {
-        grid-template-columns: 1fr;
-        justify-items: center;
+        grid-template-columns: 1fr auto;
+        justify-items: stretch;
         padding-bottom: 11px;
       }
+      .topbar-side { justify-self: end; }
       .topnav { display: none; }
 
       .eyebrow { letter-spacing: .3em; font-size: 10px; gap: 10px; }
@@ -1139,6 +1223,24 @@
       .site-footer { flex-direction: column; align-items: center; text-align: center; }
     }
 
+    @media (max-width: 370px) {
+      .topbar { gap: 8px; }
+      .brand {
+        gap: 6px;
+        font-size: 12px;
+        letter-spacing: .12em;
+      }
+      .brand svg {
+        width: 23px;
+        height: 19px;
+      }
+      .lang-switch a,
+      .lang-switch .lang-current {
+        min-width: 27px;
+        padding: 5px 6px;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after {
@@ -1172,7 +1274,13 @@
         <a href="#support">Поддержать</a>
         <a href="#decrees">Указы</a>
       </nav>
-      <p class="topbar-note">Троноград · Правление вечное</p>
+      <div class="topbar-side">
+        <p class="topbar-note">Троноград · Правление вечное</p>
+        <div class="lang-switch" role="group" aria-label="Язык сайта">
+          <span class="lang-current" aria-current="true">RU</span>
+          <a href="/en/" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
+        </div>
+      </div>
     </header>
 
     <main>
@@ -1189,7 +1297,7 @@
           <div class="poster-frame">
             <div class="poster-plate">
               <img
-                src="images/chips-king-poster.jpg"
+                src="/images/chips-king-poster.jpg"
                 width="1344"
                 height="756"
                 alt="Кот Чипс в золотой короне и королевской мантии с горностаем восседает на золотом троне на балконе дворца. Перед ним на ступенях и площади — толпы подданных и королевская стража, а за стенами до самого горизонта простирается огромная страна Чипса с городами, замками, рекой, полями и горами. Внизу на праздничном баннере крупная надпись «КОРОЛЬ ЧИПС»."
@@ -1237,7 +1345,7 @@
         <div class="news-grid">
           <article class="news news-lead news-lead--shrimp">
             <div class="news-media">
-              <img src="images/chips-king-shrimp.jpg" width="800" height="600" alt="Кот Чипс свернулся креветкой и уснул на подушке под белым пледом" loading="lazy" decoding="async">
+              <img src="/images/chips-king-shrimp.jpg" width="800" height="600" alt="Кот Чипс свернулся креветкой и уснул на подушке под белым пледом" loading="lazy" decoding="async">
               <span class="news-tag">Досуг</span>
             </div>
             <div class="news-body">
@@ -1253,7 +1361,7 @@
           <div class="news-side">
             <article class="news news-compact">
               <div class="news-thumb">
-                <img src="images/chips-king-throne.jpg" width="800" height="500" alt="Кот Чипс в короне и мантии на золотом троне на балконе дворца, внизу — подданные и королевская стража" loading="lazy" decoding="async">
+                <img src="/images/chips-king-throne.jpg" width="800" height="500" alt="Кот Чипс в короне и мантии на золотом троне на балконе дворца, внизу — подданные и королевская стража" loading="lazy" decoding="async">
               </div>
               <div class="news-body">
                 <div class="news-meta">
@@ -1267,7 +1375,7 @@
 
             <article class="news news-compact">
               <div class="news-thumb">
-                <img src="images/chips-cat-pc.jpg" width="640" height="480" alt="Кот Чипс лежит на белом системном блоке с фиолетовой подсветкой" loading="lazy" decoding="async">
+                <img src="/images/chips-cat-pc.jpg" width="640" height="480" alt="Кот Чипс лежит на белом системном блоке с фиолетовой подсветкой" loading="lazy" decoding="async">
               </div>
               <div class="news-body">
                 <div class="news-meta">
@@ -1281,7 +1389,7 @@
 
             <article class="news news-compact">
               <div class="news-thumb">
-                <img src="images/chips-kingdom.jpg" width="600" height="450" alt="Вид с дворцового балкона на страну Чипса: крепостные стены, город, река, поля и горы" loading="lazy" decoding="async">
+                <img src="/images/chips-kingdom.jpg" width="600" height="450" alt="Вид с дворцового балкона на страну Чипса: крепостные стены, город, река, поля и горы" loading="lazy" decoding="async">
               </div>
               <div class="news-body">
                 <div class="news-meta">
@@ -1518,6 +1626,13 @@
           // Счётчик необязателен: при ошибке или блокировке просто ничего не показываем.
         }
       }
+
+      // При переключении языка сохраняем текущий якорь страницы
+      document.querySelectorAll('.lang-switch a').forEach((link) => {
+        link.addEventListener('click', () => {
+          if (location.hash && location.hash.length > 1) link.hash = location.hash;
+        });
+      });
 
       updateVisitCounter();
     })();

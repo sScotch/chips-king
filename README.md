@@ -1,39 +1,41 @@
-# Чипс I — Великий король огромной страны
+# Чипс I — Великий король огромной страны / Chips I — Great King of a Vast Country
 
-Официальный сайт кота Чипса I: королевский портрет, «Хроники королевства», указы и блок поддержки.
+Официальный двуязычный сайт кота Чипса I: королевский портрет, «Хроники королевства», указы и блок поддержки.
 
-**Сайт:** https://kingchips.ru/  
+**Сайт (RU):** https://kingchips.ru/  
+**Сайт (EN):** https://kingchips.ru/en/  
 **Репозиторий:** https://github.com/sScotch/chips-king
 
 ## Структура
 
-- `index.html` — главная страница (статика, без сборки).
+- `index.html` — главная страница на русском.
+- `en/index.html` — английская версия страницы (переключатель RU / EN в шапке).
 - `images/` — оптимизированные изображения сайта:
   - `chips-king-poster.jpg` — королевский портрет (1344×756);
-  - `chips-king-throne.jpg` — иллюстрация для главной новости;
+  - `chips-king-throne.jpg` — иллюстрация для новости о присяге;
   - `chips-cat-pc.jpg` — настоящее фото Чипса на системном блоке;
   - `chips-kingdom.jpg` — вид на страну Чипса;
   - `chips-king-shrimp.jpg` — фото для новости «Король креветится».
 - `og-image.jpg` — обложка 1200×630 для соцсетей и мессенджеров.
 - `favicon.ico`, `favicon.svg`, `favicon-32x32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` — иконки сайта.
 - `site.webmanifest` — манифест сайта.
-- `robots.txt`, `sitemap.xml` — файлы для поисковых систем.
+- `robots.txt`, `sitemap.xml` — файлы для поисковых систем (обе языковые версии + hreflang).
 - `CNAME` — привязка к домену `kingchips.ru`.
 - `.nojekyll` — отключает обработку Jekyll на GitHub Pages.
-- `c3226479159926dd2f53f622ea9cdfca.txt` — ключ IndexNow для быстрого оповещения поисковиков об обновлениях.
+- `c3226479159926dd2f53f622ea9cdfca.txt` — ключ IndexNow.
+- `google64f254fd10c568f4.html`, `yandex_99bdba1ca34e72b2.html` — файлы подтверждения прав в Google Search Console и Яндекс Вебмастере.
 
-## SEO
+## Языки и SEO
 
-- Уникальные `title` и `description`, канонический адрес `https://kingchips.ru/`.
-- Open Graph и Twitter Card для красивого превью в соцсетях и мессенджерах.
-- Микроразметка Schema.org (`WebSite`, `Organization`, `WebPage`, `ImageObject`).
-- Семантический `h1` («Чипс I — великий король огромной страны…»), иерархия заголовков `h2` → `h3`.
-- Отдельные оптимизированные файлы изображений с описательными `alt` и `loading="lazy"` для изображений ниже первого экрана.
-- `robots.txt` и `sitemap.xml` с изображениями.
+- Переключатель **RU / EN** в шапке; выбранный якорь страницы сохраняется при переключении.
+- Отдельные URL для языков: `/` (ru) и `/en/` (en), взаимные `hreflang` и `x-default`.
+- У каждой версии свои `title`, `description`, Open Graph / Twitter Card и микроразметка Schema.org.
+- Семантический `h1`, иерархия заголовков `h2` → `h3`, `alt` у всех изображений, `loading="lazy"` для изображений ниже первого экрана.
+- `robots.txt` и `sitemap.xml` с изображениями и языковыми alt-ссылками.
 
 ## Поддержка
 
-Блок «Поддержать короля Чипса» ведёт на DonationAlerts: https://www.donationalerts.com/r/kingchips
+Блок «Поддержать короля Чипса» / «Support King Chips» ведёт на DonationAlerts: https://www.donationalerts.com/r/kingchips
 
 В подвале сайта показан счётчик просмотров страницы через бесплатный сервис [Abacus](https://jasoncameron.dev/abacus/) (без регистрации и cookie). Если сервис недоступен, счётчик скрывается.
 
@@ -44,3 +46,5 @@
 ```bash
 python3 -m http.server 8000
 ```
+
+Английская версия будет доступна по адресу `http://localhost:8000/en/`.

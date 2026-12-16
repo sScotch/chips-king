@@ -1,11 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://kingchips.ru/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://kingchips.ru/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kingchips.ru/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kingchips.ru/"/>
     <image:image>
       <image:loc>https://kingchips.ru/images/chips-king-poster.jpg</image:loc>
       <image:title>Король Чипс I на золотом троне</image:title>
@@ -28,6 +32,38 @@
     <image:image>
       <image:loc>https://kingchips.ru/images/chips-kingdom.jpg</image:loc>
       <image:title>Страна Чипса с высоты дворцового балкона</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://kingchips.ru/en/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://kingchips.ru/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kingchips.ru/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kingchips.ru/"/>
+    <image:image>
+      <image:loc>https://kingchips.ru/images/chips-king-poster.jpg</image:loc>
+      <image:title>King Chips I on the Golden Throne</image:title>
+      <image:caption>Chips the cat in a crown and royal mantle on a throne, with subjects and a vast country around him</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://kingchips.ru/images/chips-king-shrimp.jpg</image:loc>
+      <image:title>The King Is Shrimping: Chips the cat curled up like a shrimp</image:title>
+      <image:caption>Chips the cat curled up in a shrimp pose, asleep on a pillow under a white blanket</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://kingchips.ru/images/chips-cat-pc.jpg</image:loc>
+      <image:title>Chips the cat on a PC tower</image:title>
+      <image:caption>The real Chips resting on a warm PC case with RGB lighting</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://kingchips.ru/images/chips-king-throne.jpg</image:loc>
+      <image:title>Chips I receives the oath of allegiance on the throne balcony</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://kingchips.ru/images/chips-kingdom.jpg</image:loc>
+      <image:title>The kingdom of Chips seen from the palace balcony</image:title>
     </image:image>
   </url>
 </urlset>
