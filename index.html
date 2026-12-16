@@ -317,6 +317,7 @@
       text-transform: uppercase;
       white-space: nowrap;
       cursor: pointer;
+      text-decoration: none;
       transition: transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease, color .2s ease;
     }
 
@@ -580,6 +581,143 @@
       line-height: 1.64;
     }
 
+    /* ── Поддержать короля ─────────────────────────── */
+
+    .support {
+      margin-top: clamp(54px, 7.5vw, 94px);
+      scroll-margin-top: 20px;
+      animation: fade-up .9s .22s cubic-bezier(.2, .7, .2, 1) both;
+    }
+
+    .support-panel {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(250px, .7fr);
+      align-items: center;
+      gap: clamp(26px, 4vw, 52px);
+      padding: clamp(26px, 3.8vw, 48px);
+      overflow: hidden;
+      border: 1px solid rgba(227, 180, 95, .32);
+      border-radius: 4px;
+      background:
+        radial-gradient(circle at 88% 12%, rgba(227, 180, 95, .17), transparent 38%),
+        radial-gradient(circle at 4% 96%, rgba(120, 22, 30, .38), transparent 46%),
+        linear-gradient(150deg, rgba(48, 24, 16, .94), rgba(22, 13, 10, .96) 58%, rgba(15, 10, 8, .98));
+      box-shadow: 0 30px 64px -34px rgba(0, 0, 0, 1), inset 0 1px 0 rgba(255, 233, 176, .08);
+    }
+
+    .support-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(243, 213, 150, .78), transparent);
+    }
+
+    .support-paw {
+      position: absolute;
+      right: -26px;
+      bottom: -42px;
+      width: 220px;
+      height: 234px;
+      fill: currentColor;
+      color: var(--gold);
+      opacity: .055;
+      transform: rotate(-16deg);
+      pointer-events: none;
+    }
+
+    .support-copy {
+      position: relative;
+      z-index: 1;
+    }
+
+    .support-kicker {
+      margin: 0 0 10px;
+      color: var(--gold);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+    }
+
+    .support-copy h2 {
+      margin: 0 0 12px;
+      font-family: var(--serif);
+      font-size: clamp(28px, 3.2vw, 40px);
+      font-weight: 600;
+      line-height: 1.14;
+      letter-spacing: .015em;
+      color: #fff0d2;
+      text-wrap: balance;
+    }
+
+    .support-text {
+      max-width: 60ch;
+      margin: 0;
+      color: #d7c6a7;
+      font-size: 15px;
+      line-height: 1.68;
+    }
+
+    .support-note {
+      max-width: 72ch;
+      margin: 16px 0 0;
+      padding-top: 13px;
+      border-top: 1px solid rgba(227, 180, 95, .17);
+      color: #b3a184;
+      font-size: 12px;
+      line-height: 1.62;
+    }
+
+    .support-action {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 13px;
+      text-align: center;
+    }
+
+    .support-seal {
+      display: grid;
+      place-items: center;
+      width: 70px;
+      height: 70px;
+      border: 2px solid #f8e0a6;
+      border-radius: 50%;
+      color: #3a2209;
+      background: radial-gradient(circle at 35% 28%, #fff1c7 0%, #e2b158 46%, #9d6822 100%);
+      box-shadow: 0 0 0 6px rgba(227, 180, 95, .12), 0 12px 24px -8px rgba(0, 0, 0, .75), inset 0 1px 1px rgba(255, 255, 255, .55);
+    }
+
+    .support-seal svg {
+      width: 37px;
+      height: 29px;
+    }
+
+    .btn-donate {
+      min-height: 52px;
+      padding: 0 26px;
+      font-size: 13px;
+      letter-spacing: .12em;
+    }
+
+    .btn-donate svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .support-platform {
+      color: #ad9a7c;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: .16em;
+      line-height: 1.5;
+      text-transform: uppercase;
+    }
+
     /* ── Указы ──────────────────────────────────────── */
 
     .decrees {
@@ -825,10 +963,15 @@
       }
 
       .actions { width: 100%; }
-      .btn { flex: 1 1 0; }
+      .actions .btn { flex: 1 1 0; }
 
       .news-side { grid-template-columns: 1fr; }
       .news-decree { grid-column: auto; }
+
+      .support-panel {
+        grid-template-columns: 1fr;
+        gap: 26px;
+      }
 
       .decree-grid { grid-template-columns: 1fr; }
       .decree { padding: 24px 24px 28px; }
@@ -855,7 +998,7 @@
 
       .poster-meta { margin-top: 16px; padding: 0; }
       .actions { flex-direction: column; }
-      .btn { width: 100%; }
+      .actions .btn { width: 100%; }
 
       .news-lead .news-body { padding: 20px 20px 22px; }
       .news-lead p { font-size: 14px; }
@@ -877,6 +1020,14 @@
       .decree-seal svg { width: 27px; height: 22px; }
       .news-decree h3 { font-size: 21px; }
       .news-decree p { font-size: 13.5px; }
+
+      .support-panel { padding: 24px 20px 26px; }
+      .support-text { font-size: 14px; }
+      .support-note { font-size: 11.5px; }
+      .support-seal { width: 58px; height: 58px; }
+      .support-seal svg { width: 30px; height: 24px; }
+      .btn-donate { width: 100%; max-width: 320px; }
+      .support-paw { right: -30px; bottom: -30px; width: 170px; height: 180px; }
 
       .site-footer { flex-direction: column; align-items: center; text-align: center; }
     }
@@ -911,6 +1062,7 @@
       </a>
       <nav class="topnav" aria-label="Разделы страницы">
         <a href="#chronicles">Хроники</a>
+        <a href="#support">Поддержать</a>
         <a href="#decrees">Указы</a>
       </nav>
       <p class="topbar-note">Троноград · Правление вечное</p>
@@ -1035,6 +1187,44 @@
                 <p>Его Величество напоминает: корм подаётся вовремя, ласка — по первому требованию, а лучше заранее. Особо отличившимся подданным разрешено почесать за королевским ухом.</p>
               </div>
             </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="support" id="support" aria-labelledby="support-title">
+        <div class="support-panel">
+          <svg class="support-paw" viewBox="0 0 32 34" aria-hidden="true">
+            <ellipse cx="16" cy="23" rx="7.2" ry="5.8"/>
+            <ellipse cx="6.2" cy="15.2" rx="2.8" ry="4" transform="rotate(-24 6.2 15.2)"/>
+            <ellipse cx="12.4" cy="9.2" rx="2.8" ry="4.2"/>
+            <ellipse cx="19.6" cy="9.2" rx="2.8" ry="4.2"/>
+            <ellipse cx="25.8" cy="15.2" rx="2.8" ry="4" transform="rotate(24 25.8 15.2)"/>
+          </svg>
+
+          <div class="support-copy">
+            <p class="support-kicker">Королевская казна</p>
+            <h2 id="support-title">Поддержать короля Чипса</h2>
+            <p class="support-text">Его Величество правит огромной страной, но иногда и королевской казне нужна помощь подданных: на корм, вкусности, игрушки, уход и развитие королевского сайта.</p>
+            <p class="support-note">Донат — добровольная безвозмездная поддержка автора сайта. Он не является оплатой товаров или услуг, благотворительным сбором или инвестицией; взамен ничего не предоставляется. Платежи обрабатывает DonationAlerts по своим правилам.</p>
+          </div>
+
+          <div class="support-action">
+            <div class="support-seal" aria-hidden="true">
+              <svg viewBox="0 0 64 50" fill="none">
+                <path d="M9 37 5 13l14 10L32 5l13 18 14-10-4 24H9Z" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M11 43h42" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="5" cy="11" r="3.2" fill="currentColor"/>
+                <circle cx="32" cy="4" r="3.2" fill="currentColor"/>
+                <circle cx="59" cy="11" r="3.2" fill="currentColor"/>
+              </svg>
+            </div>
+            <a class="btn btn-primary btn-donate" href="https://www.donationalerts.com/r/kingchips" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 20.3 4.9 13.5C2.3 11 2.9 6.9 6 5.4c1.9-.9 4.1-.4 5.4 1.1l.6.7.6-.7c1.3-1.5 3.5-2 5.4-1.1 3.1 1.5 3.7 5.6 1.1 8.1L12 20.3Z"/>
+              </svg>
+              Пополнить казну
+            </a>
+            <span class="support-platform">Через DonationAlerts<br>откроется в новой вкладке</span>
           </div>
         </div>
       </section>
