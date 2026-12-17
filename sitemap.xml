@@ -76,4 +76,22 @@
       <image:title>The kingdom of Chips seen from the palace balcony</image:title>
     </image:image>
   </url>
+  <url>
+    <loc>https://kingchips.ru/archive/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://kingchips.ru/archive/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kingchips.ru/en/archive/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kingchips.ru/archive/"/>
+  </url>
+  <url>
+    <loc>https://kingchips.ru/en/archive/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://kingchips.ru/archive/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kingchips.ru/en/archive/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kingchips.ru/archive/"/>
+  </url>
 </urlset>

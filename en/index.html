@@ -544,45 +544,43 @@
       text-wrap: balance;
     }
 
-    .news-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.22fr) minmax(0, .92fr);
-      gap: 18px;
+    .news-cards {
+      display: flex;
+      flex-wrap: wrap;
       align-items: stretch;
-    }
-
-    .news-side {
-      display: grid;
-      grid-template-rows: repeat(4, 1fr);
+      justify-content: center;
       gap: 18px;
-      min-width: 0;
     }
 
-    .news {
+    .news-card {
       position: relative;
       display: flex;
+      flex: 0 1 calc((100% - 36px) / 3);
       flex-direction: column;
+      min-width: 0;
       overflow: hidden;
-      border-radius: 4px;
       border: 1px solid rgba(227, 180, 95, .2);
+      border-radius: 4px;
       background: linear-gradient(160deg, rgba(43, 29, 17, .82), rgba(17, 12, 8, .86));
       box-shadow: 0 22px 46px -28px rgba(0, 0, 0, .95);
+      cursor: pointer;
       transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
     }
 
-    .news::before {
+    .news-card::before {
       content: "";
       position: absolute;
       inset: 0 0 auto;
-      z-index: 2;
+      z-index: 3;
       height: 1px;
       background: linear-gradient(90deg, transparent, rgba(243, 213, 150, .72), transparent);
     }
 
-    .news:hover {
+    .news-card:hover,
+    .news-card:focus-within {
       transform: translateY(-4px);
       border-color: rgba(227, 180, 95, .46);
-      box-shadow: 0 28px 52px -26px rgba(0, 0, 0, 1);
+      box-shadow: 0 30px 54px -26px rgba(0, 0, 0, 1);
     }
 
     .news-media {
@@ -600,9 +598,7 @@
       transition: transform .6s cubic-bezier(.2, .7, .2, 1);
     }
 
-    .news-lead--photo .news-media img { aspect-ratio: 4 / 3; }
-
-    .news:hover .news-media img { transform: scale(1.035); }
+    .news-card:hover .news-media img { transform: scale(1.04); }
 
     .news-tag {
       position: absolute;
@@ -620,11 +616,11 @@
       backdrop-filter: blur(6px);
     }
 
-    .news-body { padding: 22px 24px 24px; }
-
-    .news-lead .news-body {
+    .news-body {
+      display: flex;
       flex: 1;
-      padding: 24px 28px 28px;
+      flex-direction: column;
+      padding: 20px 22px 22px;
     }
 
     .news-meta {
@@ -646,79 +642,114 @@
       color: rgba(227, 180, 95, .55);
     }
 
-    .news h3 {
+    .news-meta > [hidden] { display: none; }
+
+    .news-card h3 {
       margin: 0 0 10px;
       font-family: var(--serif);
-      font-size: clamp(22px, 2.2vw, 30px);
+      font-size: clamp(21px, 1.75vw, 25px);
       font-weight: 600;
-      line-height: 1.2;
+      line-height: 1.22;
       letter-spacing: .01em;
       color: #fff0d2;
       text-wrap: balance;
     }
 
-    .news p {
-      margin: 0;
+    .news-excerpt {
+      margin: 0 0 16px;
       color: #cdbb9c;
       font-size: 14px;
-      line-height: 1.66;
+      line-height: 1.65;
     }
 
-    .news-lead p {
-      font-size: 15px;
-      line-height: 1.68;
+    .news-more {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      gap: 6px;
+      margin-top: auto;
+      padding: 0 0 3px;
+      border: 0;
+      border-bottom: 1px solid rgba(227, 180, 95, .45);
+      border-radius: 0;
+      background: none;
+      color: var(--gold-hi);
+      font: 600 10.5px/1.4 var(--sans);
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: color .2s ease, border-color .2s ease, gap .2s ease;
     }
 
-    .news-compact {
-      flex-direction: row;
-      align-items: stretch;
+    .news-more:hover {
+      color: #fff;
+      border-color: #fff;
+      gap: 10px;
     }
 
-    .news-thumb {
-      flex: 0 0 158px;
-      overflow: hidden;
-      background: #1a120b;
+    .news-more:focus-visible,
+    .news-dialog-close:focus-visible {
+      outline: 2px solid var(--gold-hi);
+      outline-offset: 3px;
     }
 
-    .news-thumb img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform .6s cubic-bezier(.2, .7, .2, 1);
-    }
-
-    .news-compact:hover .news-thumb img { transform: scale(1.045); }
-
-    .news-compact .news-body {
+    .news-actions {
       display: flex;
-      flex-direction: column;
       justify-content: center;
-      padding: 17px 20px;
+      margin-top: 22px;
     }
 
-    .news-compact .news-meta { margin-bottom: 7px; }
-
-    .news-compact h3 {
-      margin-bottom: 7px;
-      font-size: clamp(18px, 1.55vw, 21px);
-    }
-
-    .news-compact p {
-      font-size: 13.2px;
-      line-height: 1.58;
-    }
+    /* Указ дня — широкая полоса под карточками */
 
     .news-decree {
-      flex-direction: row;
+      position: relative;
+      display: flex;
       align-items: center;
       gap: 20px;
+      margin-top: 18px;
       padding: 24px 26px;
-      border-color: rgba(227, 180, 95, .3);
+      overflow: hidden;
+      border: 1px solid rgba(227, 180, 95, .3);
+      border-radius: 4px;
       background:
         radial-gradient(circle at 92% 18%, rgba(227, 180, 95, .17), transparent 42%),
         linear-gradient(150deg, rgba(96, 20, 27, .62), rgba(24, 15, 11, .92) 64%);
+      box-shadow: 0 22px 46px -28px rgba(0, 0, 0, .95);
     }
+
+    .news-decree::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(243, 213, 150, .72), transparent);
+    }
+
+    .news-decree-body {
+      flex: 1;
+      min-width: 0;
+      max-width: 1020px;
+    }
+
+    .news-decree h3 {
+      margin: 0 0 8px;
+      font-family: var(--serif);
+      font-size: clamp(21px, 1.9vw, 26px);
+      font-weight: 600;
+      line-height: 1.2;
+      color: #fff0d2;
+      text-wrap: balance;
+    }
+
+    .news-decree p {
+      margin: 0;
+      color: #cdbb9c;
+      font-size: 14.2px;
+      line-height: 1.64;
+    }
+
+    .news-decree .news-meta { margin-bottom: 8px; }
 
     .decree-seal {
       flex: 0 0 64px;
@@ -738,25 +769,214 @@
       height: 27px;
     }
 
-    .news-decree .news-body { padding: 0; }
+    /* ── Архив хроник ───────────────────────────────── */
 
-    .news-decree-wide { margin-top: 18px; }
-
-    .news-decree-wide .news-body {
-      flex: 1;
-      max-width: 1020px;
+    .archive {
+      padding-top: clamp(24px, 3.4vw, 40px);
+      animation: fade-up .8s cubic-bezier(.2, .7, .2, 1) both;
     }
 
-    .news-decree .news-meta { margin-bottom: 8px; }
-
-    .news-decree h3 {
-      margin-bottom: 8px;
-      font-size: clamp(21px, 1.9vw, 26px);
+    .breadcrumbs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 0 0 20px;
+      color: #a9977b;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: .2em;
+      text-transform: uppercase;
     }
 
-    .news-decree p {
-      font-size: 14.2px;
-      line-height: 1.64;
+    .breadcrumbs a {
+      padding-bottom: 2px;
+      border-bottom: 1px solid transparent;
+      color: #d9c8a8;
+      text-decoration: none;
+      transition: color .2s ease, border-color .2s ease;
+    }
+
+    .breadcrumbs a:hover {
+      color: var(--gold-hi);
+      border-color: var(--gold);
+    }
+
+    .breadcrumbs a:focus-visible {
+      outline: 2px solid var(--gold-hi);
+      outline-offset: 3px;
+    }
+
+    .breadcrumbs span[aria-hidden] { color: rgba(227, 180, 95, .5); }
+
+    .archive-head { margin-bottom: clamp(24px, 3.4vw, 34px); }
+
+    .archive-title {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(34px, 4.6vw, 56px);
+      font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: .02em;
+      color: #f0cd85;
+      background: linear-gradient(180deg, #fff5d6 0%, #f2d28c 34%, #c98f3c 64%, #f4d996 81%, #a56d25 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 6px 16px rgba(0, 0, 0, .5));
+      text-wrap: balance;
+    }
+
+    .archive-actions {
+      display: flex;
+      justify-content: center;
+      margin-top: 26px;
+    }
+
+    /* ── Поп-ап новости ─────────────────────────────── */
+
+    html.modal-open,
+    html.modal-open body { overflow: hidden; }
+
+    .news-dialog {
+      width: min(820px, calc(100vw - 28px));
+      max-width: none;
+      max-height: none;
+      margin: auto;
+      padding: 0;
+      overflow: hidden;
+      border: 1px solid rgba(227, 180, 95, .42);
+      border-radius: 6px;
+      background: #15100b;
+      color: var(--cream);
+      box-shadow: 0 44px 120px -24px rgba(0, 0, 0, .95), 0 0 0 1px rgba(0, 0, 0, .55);
+    }
+
+    .news-dialog:not([open]) { display: none; }
+
+    .news-dialog::backdrop {
+      background: rgba(5, 3, 2, .8);
+      backdrop-filter: blur(7px);
+    }
+
+    .news-dialog[open] { animation: dialog-in .28s cubic-bezier(.2, .75, .25, 1); }
+    .news-dialog[open]::backdrop { animation: backdrop-in .25s ease; }
+
+    .news-dialog-scroll {
+      max-height: min(90vh, 880px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(227, 180, 95, .45) transparent;
+    }
+
+    .news-dialog-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 4;
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border: 1px solid rgba(255, 235, 180, .45);
+      border-radius: 50%;
+      background: rgba(14, 9, 6, .8);
+      color: var(--gold-hi);
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
+    }
+
+    .news-dialog-close:hover {
+      background: rgba(43, 25, 12, .94);
+      color: #fff;
+      border-color: var(--gold-hi);
+      transform: scale(1.06);
+    }
+
+    .news-dialog-close svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .news-dialog-media { background: #1a120b; }
+
+    .news-dialog-media img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+
+    .news-dialog-body {
+      padding: clamp(22px, 3vw, 34px) clamp(20px, 3.4vw, 38px) clamp(22px, 2.8vw, 30px);
+    }
+
+    .news-dialog-body .news-meta { margin-bottom: 11px; }
+
+    .news-dialog-tag {
+      padding: 4px 8px;
+      border: 1px solid rgba(227, 180, 95, .42);
+      border-radius: 2px;
+      color: var(--gold-hi);
+      background: rgba(227, 180, 95, .08);
+    }
+
+    .news-dialog-tag[hidden] { display: none; }
+
+    .news-dialog-body h2 {
+      margin: 0 0 12px;
+      font-family: var(--serif);
+      font-size: clamp(26px, 3vw, 36px);
+      font-weight: 600;
+      line-height: 1.18;
+      letter-spacing: .01em;
+      color: #fff0d2;
+      text-wrap: balance;
+    }
+
+    .news-dialog-text {
+      margin: 0;
+      color: #d7c7aa;
+      font-size: clamp(15px, 1.35vw, 16.5px);
+      line-height: 1.72;
+    }
+
+    .news-dialog-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(227, 180, 95, .16);
+    }
+
+    .news-dialog-sign {
+      color: var(--muted);
+      font-family: var(--serif);
+      font-size: 13px;
+      font-style: italic;
+      letter-spacing: .03em;
+    }
+
+    .news-dialog-done {
+      margin-top: 0;
+      align-self: center;
+    }
+
+    @keyframes dialog-in {
+      from { opacity: 0; transform: translateY(14px) scale(.97); }
+      to { opacity: 1; transform: none; }
+    }
+
+    @keyframes backdrop-in {
+      from { opacity: 0; }
+      to { opacity: 1; }
     }
 
     /* ── Поддержать короля ─────────────────────────── */
@@ -1120,14 +1340,6 @@
 
     /* ── Адаптивность ───────────────────────────────── */
 
-    @media (max-width: 1100px) {
-      .news-grid { grid-template-columns: 1fr; }
-      .news-side {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        grid-template-rows: none;
-      }
-    }
-
     @media (max-width: 1040px) {
       .topbar {
         grid-template-columns: 1fr auto auto;
@@ -1159,7 +1371,7 @@
       .actions { width: 100%; }
       .actions .btn { flex: 1 1 0; }
 
-      .news-side { grid-template-columns: 1fr; }
+      .news-card { flex-basis: calc((100% - 18px) / 2); }
 
       .support-panel {
         grid-template-columns: 1fr;
@@ -1194,16 +1406,8 @@
       .actions { flex-direction: column; }
       .actions .btn { width: 100%; }
 
-      .news-lead .news-body { padding: 20px 20px 22px; }
-      .news-lead p { font-size: 14px; }
-
-      .news-side { grid-template-columns: 1fr; }
-      .news-decree { grid-column: auto; }
-
-      .news-compact .news-body { padding: 15px 16px; }
-      .news-compact h3 { font-size: 18px; }
-      .news-compact p { font-size: 13px; }
-      .news-thumb { flex-basis: 118px; }
+      .news-card { flex-basis: 100%; }
+      .news-body { padding: 18px 18px 20px; }
 
       .news-decree {
         align-items: flex-start;
@@ -1214,6 +1418,13 @@
       .decree-seal svg { width: 27px; height: 22px; }
       .news-decree h3 { font-size: 21px; }
       .news-decree p { font-size: 13.5px; }
+
+      .archive { padding-top: 22px; }
+      .breadcrumbs { justify-content: flex-start; }
+      .news-dialog-scroll { max-height: 88vh; }
+      .news-dialog-body { padding: 18px 19px 20px; }
+      .news-dialog-footer { margin-top: 18px; padding-top: 13px; }
+      .news-dialog-close { top: 10px; right: 10px; width: 36px; height: 36px; }
 
       .support-panel { padding: 24px 20px 26px; }
       .support-text { font-size: 14px; }
@@ -1253,6 +1464,8 @@
         transition-duration: .001ms !important;
       }
       .confetti { display: none; }
+      .news-dialog[open],
+      .news-dialog[open]::backdrop { animation: none !important; }
     }
   </style>
 </head>
@@ -1345,8 +1558,8 @@
           <p class="section-lead">Fresh news from court, decrees and happenings from the life of His Majesty Chips I.</p>
         </div>
 
-        <div class="news-grid">
-          <article class="news news-lead news-lead--photo">
+        <div class="news-cards">
+          <article class="news-card" id="news-judges" data-news-card>
             <div class="news-media">
               <img src="/images/chips-king-judges.jpg" width="800" height="600" alt="Chips the cat lying on a black leather armchair, glaring sideways as he judges his subjects" loading="lazy" decoding="async">
               <span class="news-tag">Court</span>
@@ -1357,70 +1570,46 @@
                 <span>Issue No. 3</span>
               </div>
               <h3>One at a Time: The King Judges His Subjects</h3>
-              <p>His Majesty has taken his seat on the black leather throne in the audience chamber and opened a personal audience with his subjects. Everyone is to approach strictly one at a time, with a full bowl and no unnecessary questions: the King is judging each subject personally. Courtiers insist that this heavy stare means not anger, but deep reflection on affairs of state — still, it is probably best not to linger.</p>
+              <p class="news-excerpt">His Majesty has taken his seat on the black leather throne and opened a personal audience with his subjects. Everyone is to approach strictly one at a time — the King is judging each subject personally.</p>
+              <button class="news-more" type="button" aria-haspopup="dialog">Read more <span aria-hidden="true">→</span></button>
+              <div class="news-full" hidden>His Majesty has taken his seat on the black leather throne in the audience chamber and opened a personal audience with his subjects. Everyone is to approach strictly one at a time, with a full bowl and no unnecessary questions: the King is judging each subject personally. Courtiers insist that this heavy stare means not anger, but deep reflection on affairs of state — still, it is probably best not to linger.</div>
             </div>
           </article>
-
-          <div class="news-side">
-            <article class="news news-compact">
-              <div class="news-thumb">
-                <img src="/images/chips-king-shrimp.jpg" width="800" height="600" alt="Chips the cat curled up like a shrimp, asleep on a pillow under a white blanket" loading="lazy" decoding="async">
+          <article class="news-card" id="news-shrimp" data-news-card>
+            <div class="news-media">
+              <img src="/images/chips-king-shrimp.jpg" width="800" height="600" alt="Chips the cat curled up like a shrimp, asleep on a pillow under a white blanket" loading="lazy" decoding="async">
+              <span class="news-tag">Leisure</span>
+            </div>
+            <div class="news-body">
+              <div class="news-meta">
+                <time datetime="2026-12-17">December 17, 2026</time>
+                <span>Issue No. 2</span>
               </div>
-              <div class="news-body">
-                <div class="news-meta">
-                  <time datetime="2026-12-17">December 17, 2026</time>
-                  <span>Leisure</span>
-                </div>
-                <h3>The King Is Shrimping: Chips I Curls Into a Perfect Shrimp</h3>
-                <p>His Majesty retired to the royal bedchamber and assumed his signature shrimp pose: paws tucked, tail wrapped, eyes shut. Court chroniclers confirmed that this is not merely a nap, but a matter of state.</p>
+              <h3>The King Is Shrimping: Chips I Curls Into a Perfect Shrimp</h3>
+              <p class="news-excerpt">His Majesty retired to the royal bedchamber and assumed his signature shrimp pose: paws tucked, tail wrapped, eyes shut.</p>
+              <button class="news-more" type="button" aria-haspopup="dialog">Read more <span aria-hidden="true">→</span></button>
+              <div class="news-full" hidden>His Majesty retired to the royal bedchamber in Thronegrad and assumed his signature shrimp pose: paws tucked, tail wrapped, eyes shut. Court chroniclers confirmed that this is not merely a nap, but a matter of state of the highest importance. Subjects are instructed to keep quiet and guard the King’s peace.</div>
+            </div>
+          </article>
+          <article class="news-card" id="news-oath" data-news-card>
+            <div class="news-media">
+              <img src="/images/chips-king-throne.jpg" width="800" height="500" alt="Chips the cat in a crown and mantle on a golden throne on a palace balcony, with subjects and royal guards below" loading="lazy" decoding="async">
+              <span class="news-tag">Court</span>
+            </div>
+            <div class="news-body">
+              <div class="news-meta">
+                <time datetime="2026-12-16">December 16, 2026</time>
+                <span>Issue No. 1</span>
               </div>
-            </article>
-
-            <article class="news news-compact">
-              <div class="news-thumb">
-                <img src="/images/chips-king-throne.jpg" width="800" height="500" alt="Chips the cat in a crown and mantle on a golden throne on a palace balcony, with subjects and royal guards below" loading="lazy" decoding="async">
-              </div>
-              <div class="news-body">
-                <div class="news-meta">
-                  <time datetime="2026-12-16">December 16, 2026</time>
-                  <span>Court</span>
-                </div>
-                <h3>Chips I Receives the Oath of Allegiance on the Throne Balcony</h3>
-                <p>Thousands of subjects filled the square of Thronegrad as the royal guard lined the palace steps. His Majesty accepted their oath without leaving the throne.</p>
-              </div>
-            </article>
-
-            <article class="news news-compact">
-              <div class="news-thumb">
-                <img src="/images/chips-cat-pc.jpg" width="640" height="480" alt="Chips the cat lying on a white PC case with purple RGB lighting" loading="lazy" decoding="async">
-              </div>
-              <div class="news-body">
-                <div class="news-meta">
-                  <time datetime="2026-12-12">December 12, 2026</time>
-                  <span>Royal Residence</span>
-                </div>
-                <h3>The King Inspects the PC Tower</h3>
-                <p>A surprise inspection showed that a warm PC case is just as good for resting as a golden throne. The hardware has been reclassified as a royal bed.</p>
-              </div>
-            </article>
-
-            <article class="news news-compact">
-              <div class="news-thumb">
-                <img src="/images/chips-kingdom.jpg" width="600" height="450" alt="View from the palace balcony over the kingdom of Chips: fortress walls, city, river, fields and mountains" loading="lazy" decoding="async">
-              </div>
-              <div class="news-body">
-                <div class="news-meta">
-                  <time datetime="2026-12-08">December 8, 2026</time>
-                  <span>The Realm</span>
-                </div>
-                <h3>The Kingdom’s Borders Extended to the Horizon</h3>
-                <p>Royal cartographers confirmed that the realm stretches in every direction as far as the King’s gaze can reach. Neighbours are already preparing congratulatory telegrams and extra kibble.</p>
-              </div>
-            </article>
-          </div>
+              <h3>Chips I Receives the Oath of Allegiance on the Throne Balcony</h3>
+              <p class="news-excerpt">Thousands of subjects filled the square of Thronegrad as the royal guard lined the palace steps.</p>
+              <button class="news-more" type="button" aria-haspopup="dialog">Read more <span aria-hidden="true">→</span></button>
+              <div class="news-full" hidden>Thousands of subjects filled the square of Thronegrad as the royal guard lined the palace steps. His Majesty accepted their oath without leaving the throne: a single glance of his yellow-green eyes was enough to remind everyone who was in charge.</div>
+            </div>
+          </article>
         </div>
 
-        <article class="news news-decree news-decree-wide">
+        <article class="news-decree">
           <div class="decree-seal" aria-hidden="true">
             <svg viewBox="0 0 64 50" fill="none">
               <path d="M9 37 5 13l14 10L32 5l13 18 14-10-4 24H9Z" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
@@ -1430,7 +1619,7 @@
               <circle cx="59" cy="11" r="3.2" fill="currentColor"/>
             </svg>
           </div>
-          <div class="news-body">
+          <div class="news-decree-body">
             <div class="news-meta">
               <span>Decree of the Day</span>
               <span>No. 4</span>
@@ -1439,6 +1628,10 @@
             <p>His Majesty reminds everyone: meals are served on time, petting is available upon first demand — or better, in advance. Subjects of exceptional merit are permitted to scratch behind the royal ear.</p>
           </div>
         </article>
+
+        <div class="news-actions">
+          <a class="btn btn-ghost" href="/en/archive/">All kingdom chronicles <span aria-hidden="true">→</span></a>
+        </div>
       </section>
 
       <section class="support" id="support" aria-labelledby="support-title">
@@ -1542,6 +1735,32 @@
     </footer>
   </div>
 
+  <dialog class="news-dialog" id="news-dialog" aria-labelledby="news-dialog-title">
+    <button class="news-dialog-close" type="button" data-news-close aria-label="Close news window">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+        <path d="M6 6l12 12M18 6 6 18"/>
+      </svg>
+    </button>
+    <div class="news-dialog-scroll">
+      <div class="news-dialog-media">
+        <img id="news-dialog-image" alt="">
+      </div>
+      <div class="news-dialog-body">
+        <div class="news-meta">
+          <span class="news-dialog-tag" id="news-dialog-tag"></span>
+          <time id="news-dialog-date"></time>
+          <span id="news-dialog-issue"></span>
+        </div>
+        <h2 id="news-dialog-title"></h2>
+        <p class="news-dialog-text" id="news-dialog-text"></p>
+        <div class="news-dialog-footer">
+          <span class="news-dialog-sign">The Thronegrad Herald</span>
+          <button class="news-more news-dialog-done" type="button" data-news-close>Close</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <div class="celebration" id="celebration" aria-hidden="true"></div>
 
@@ -1552,7 +1771,7 @@
       const poster = document.getElementById('poster');
       const toast = document.getElementById('toast');
       const layer = document.getElementById('celebration');
-      const posterImg = poster.querySelector('img');
+      const posterImg = poster ? poster.querySelector('img') : null;
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
       const colors = ['#f6d58f', '#e0ad55', '#fff0c8', '#b23a3a', '#c98f3b', '#f3e4c6'];
@@ -1568,7 +1787,7 @@
       let sweepTimer;
 
       function releasePaws() {
-        if (reduceMotion.matches) return;
+        if (reduceMotion.matches || !layer) return;
 
         const count = window.innerWidth < 620 ? 18 : 30;
 
@@ -1597,29 +1816,112 @@
         }
       }
 
-      cheerBtn.addEventListener('click', () => {
-        toast.textContent = 'Long live King Chips I!';
-        toast.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+      if (cheerBtn && poster && toast) {
+        cheerBtn.addEventListener('click', () => {
+          toast.textContent = 'Long live King Chips I!';
+          toast.classList.add('show');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
 
-        poster.classList.remove('cheer');
-        void poster.offsetWidth;
-        poster.classList.add('cheer');
-        clearTimeout(sweepTimer);
-        sweepTimer = setTimeout(() => poster.classList.remove('cheer'), 1300);
+          poster.classList.remove('cheer');
+          void poster.offsetWidth;
+          poster.classList.add('cheer');
+          clearTimeout(sweepTimer);
+          sweepTimer = setTimeout(() => poster.classList.remove('cheer'), 1300);
 
-        releasePaws();
-      });
+          releasePaws();
+        });
+      }
 
-      downloadBtn.addEventListener('click', () => {
-        const link = document.createElement('a');
-        link.href = posterImg.currentSrc || posterImg.src;
-        link.download = 'king-chips.jpg';
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-      });
+      if (downloadBtn && posterImg) {
+        downloadBtn.addEventListener('click', () => {
+          const link = document.createElement('a');
+          link.href = posterImg.currentSrc || posterImg.src;
+          link.download = 'king-chips.jpg';
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+        });
+      }
+
+      // Поп-ап новости: карточка открывает полный текст в модальном окне
+      const newsDialog = document.getElementById('news-dialog');
+      const dialogImage = document.getElementById('news-dialog-image');
+      const dialogTag = document.getElementById('news-dialog-tag');
+      const dialogDate = document.getElementById('news-dialog-date');
+      const dialogIssue = document.getElementById('news-dialog-issue');
+      const dialogTitle = document.getElementById('news-dialog-title');
+      const dialogText = document.getElementById('news-dialog-text');
+      const dialogScroll = newsDialog ? newsDialog.querySelector('.news-dialog-scroll') : null;
+      let lastNewsTrigger = null;
+
+      function openNewsDialog(card, trigger) {
+        if (!newsDialog || typeof newsDialog.showModal !== 'function' || newsDialog.open) return;
+
+        const image = card.querySelector('.news-media img');
+        const tag = card.querySelector('.news-tag');
+        const time = card.querySelector('.news-meta time');
+        const issue = card.querySelector('.news-meta span');
+        const title = card.querySelector('h3');
+        const full = card.querySelector('.news-full');
+
+        if (dialogImage && image) {
+          dialogImage.src = image.currentSrc || image.src;
+          dialogImage.alt = image.alt || '';
+        }
+
+        if (dialogTag) {
+          dialogTag.textContent = tag ? tag.textContent.trim() : '';
+          dialogTag.hidden = !dialogTag.textContent;
+        }
+
+        if (dialogDate) {
+          dialogDate.textContent = time ? time.textContent.trim() : '';
+          if (time && time.getAttribute('datetime')) {
+            dialogDate.setAttribute('datetime', time.getAttribute('datetime'));
+          } else {
+            dialogDate.removeAttribute('datetime');
+          }
+        }
+
+        if (dialogIssue) {
+          dialogIssue.textContent = issue ? issue.textContent.trim() : '';
+          dialogIssue.hidden = !dialogIssue.textContent;
+        }
+
+        if (dialogTitle && title) dialogTitle.textContent = title.textContent.trim();
+        if (dialogText && full) dialogText.textContent = full.textContent.trim();
+
+        lastNewsTrigger = trigger || card.querySelector('.news-more');
+        document.documentElement.classList.add('modal-open');
+        newsDialog.showModal();
+        if (dialogScroll) dialogScroll.scrollTop = 0;
+      }
+
+      function closeNewsDialog() {
+        if (newsDialog && newsDialog.open) newsDialog.close();
+      }
+
+      if (newsDialog) {
+        document.querySelectorAll('.news-card[data-news-card]').forEach((card) => {
+          card.addEventListener('click', () => {
+            openNewsDialog(card, card.querySelector('.news-more'));
+          });
+        });
+
+        newsDialog.querySelectorAll('[data-news-close]').forEach((button) => {
+          button.addEventListener('click', closeNewsDialog);
+        });
+
+        newsDialog.addEventListener('click', (event) => {
+          if (event.target === newsDialog) closeNewsDialog();
+        });
+
+        newsDialog.addEventListener('close', () => {
+          document.documentElement.classList.remove('modal-open');
+          if (lastNewsTrigger && document.contains(lastNewsTrigger)) lastNewsTrigger.focus();
+        });
+      }
 
       // Видимый счётчик просмотров страницы (Abacus, без регистрации).
       // Если сервис недоступен, счётчик просто остаётся скрытым.
