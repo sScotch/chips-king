@@ -553,7 +553,7 @@
 
     .news-side {
       display: grid;
-      grid-template-rows: repeat(3, auto) 1fr;
+      grid-template-rows: repeat(4, 1fr);
       gap: 18px;
       min-width: 0;
     }
@@ -600,7 +600,7 @@
       transition: transform .6s cubic-bezier(.2, .7, .2, 1);
     }
 
-    .news-lead--shrimp .news-media img { aspect-ratio: 4 / 3; }
+    .news-lead--photo .news-media img { aspect-ratio: 4 / 3; }
 
     .news:hover .news-media img { transform: scale(1.035); }
 
@@ -739,6 +739,13 @@
     }
 
     .news-decree .news-body { padding: 0; }
+
+    .news-decree-wide { margin-top: 18px; }
+
+    .news-decree-wide .news-body {
+      flex: 1;
+      max-width: 1020px;
+    }
 
     .news-decree .news-meta { margin-bottom: 8px; }
 
@@ -1119,8 +1126,6 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
         grid-template-rows: none;
       }
-      .news-side .news-compact:nth-child(3) { grid-column: 1 / -1; }
-      .news-decree { grid-column: 1 / -1; }
     }
 
     @media (max-width: 1040px) {
@@ -1155,8 +1160,6 @@
       .actions .btn { flex: 1 1 0; }
 
       .news-side { grid-template-columns: 1fr; }
-      .news-side .news-compact:nth-child(3) { grid-column: auto; }
-      .news-decree { grid-column: auto; }
 
       .support-panel {
         grid-template-columns: 1fr;
@@ -1343,22 +1346,36 @@
         </div>
 
         <div class="news-grid">
-          <article class="news news-lead news-lead--shrimp">
+          <article class="news news-lead news-lead--photo">
             <div class="news-media">
-              <img src="/images/chips-king-shrimp.jpg" width="800" height="600" alt="Chips the cat curled up like a shrimp, asleep on a pillow under a white blanket" loading="lazy" decoding="async">
-              <span class="news-tag">Leisure</span>
+              <img src="/images/chips-king-judges.jpg" width="800" height="600" alt="Chips the cat lying on a black leather armchair, glaring sideways as he judges his subjects" loading="lazy" decoding="async">
+              <span class="news-tag">Court</span>
             </div>
             <div class="news-body">
               <div class="news-meta">
                 <time datetime="2026-12-17">December 17, 2026</time>
-                <span>Issue No. 2</span>
+                <span>Issue No. 3</span>
               </div>
-              <h3>The King Is Shrimping: Chips I Curls Into a Perfect Shrimp</h3>
-              <p>His Majesty retired to the royal bedchamber in Thronegrad and assumed his signature shrimp pose: paws tucked, tail wrapped, eyes shut. Court chroniclers confirmed that this is not merely a nap, but a matter of state of the highest importance. Subjects are instructed to keep quiet and guard the King’s peace.</p>
+              <h3>One at a Time: The King Judges His Subjects</h3>
+              <p>His Majesty has taken his seat on the black leather throne in the audience chamber and opened a personal audience with his subjects. Everyone is to approach strictly one at a time, with a full bowl and no unnecessary questions: the King is judging each subject personally. Courtiers insist that this heavy stare means not anger, but deep reflection on affairs of state — still, it is probably best not to linger.</p>
             </div>
           </article>
 
           <div class="news-side">
+            <article class="news news-compact">
+              <div class="news-thumb">
+                <img src="/images/chips-king-shrimp.jpg" width="800" height="600" alt="Chips the cat curled up like a shrimp, asleep on a pillow under a white blanket" loading="lazy" decoding="async">
+              </div>
+              <div class="news-body">
+                <div class="news-meta">
+                  <time datetime="2026-12-17">December 17, 2026</time>
+                  <span>Leisure</span>
+                </div>
+                <h3>The King Is Shrimping: Chips I Curls Into a Perfect Shrimp</h3>
+                <p>His Majesty retired to the royal bedchamber and assumed his signature shrimp pose: paws tucked, tail wrapped, eyes shut. Court chroniclers confirmed that this is not merely a nap, but a matter of state.</p>
+              </div>
+            </article>
+
             <article class="news news-compact">
               <div class="news-thumb">
                 <img src="/images/chips-king-throne.jpg" width="800" height="500" alt="Chips the cat in a crown and mantle on a golden throne on a palace balcony, with subjects and royal guards below" loading="lazy" decoding="async">
@@ -1400,28 +1417,28 @@
                 <p>Royal cartographers confirmed that the realm stretches in every direction as far as the King’s gaze can reach. Neighbours are already preparing congratulatory telegrams and extra kibble.</p>
               </div>
             </article>
-
-            <article class="news news-decree">
-              <div class="decree-seal" aria-hidden="true">
-                <svg viewBox="0 0 64 50" fill="none">
-                  <path d="M9 37 5 13l14 10L32 5l13 18 14-10-4 24H9Z" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
-                  <path d="M11 43h42" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
-                  <circle cx="5" cy="11" r="3.2" fill="currentColor"/>
-                  <circle cx="32" cy="4" r="3.2" fill="currentColor"/>
-                  <circle cx="59" cy="11" r="3.2" fill="currentColor"/>
-                </svg>
-              </div>
-              <div class="news-body">
-                <div class="news-meta">
-                  <span>Decree of the Day</span>
-                  <span>No. 4</span>
-                </div>
-                <h3>The Bowl Must Be Full Before the First Meow</h3>
-                <p>His Majesty reminds everyone: meals are served on time, petting is available upon first demand — or better, in advance. Subjects of exceptional merit are permitted to scratch behind the royal ear.</p>
-              </div>
-            </article>
           </div>
         </div>
+
+        <article class="news news-decree news-decree-wide">
+          <div class="decree-seal" aria-hidden="true">
+            <svg viewBox="0 0 64 50" fill="none">
+              <path d="M9 37 5 13l14 10L32 5l13 18 14-10-4 24H9Z" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M11 43h42" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="5" cy="11" r="3.2" fill="currentColor"/>
+              <circle cx="32" cy="4" r="3.2" fill="currentColor"/>
+              <circle cx="59" cy="11" r="3.2" fill="currentColor"/>
+            </svg>
+          </div>
+          <div class="news-body">
+            <div class="news-meta">
+              <span>Decree of the Day</span>
+              <span>No. 4</span>
+            </div>
+            <h3>The Bowl Must Be Full Before the First Meow</h3>
+            <p>His Majesty reminds everyone: meals are served on time, petting is available upon first demand — or better, in advance. Subjects of exceptional merit are permitted to scratch behind the royal ear.</p>
+          </div>
+        </article>
       </section>
 
       <section class="support" id="support" aria-labelledby="support-title">

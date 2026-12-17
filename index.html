@@ -553,7 +553,7 @@
 
     .news-side {
       display: grid;
-      grid-template-rows: repeat(3, auto) 1fr;
+      grid-template-rows: repeat(4, 1fr);
       gap: 18px;
       min-width: 0;
     }
@@ -600,7 +600,7 @@
       transition: transform .6s cubic-bezier(.2, .7, .2, 1);
     }
 
-    .news-lead--shrimp .news-media img { aspect-ratio: 4 / 3; }
+    .news-lead--photo .news-media img { aspect-ratio: 4 / 3; }
 
     .news:hover .news-media img { transform: scale(1.035); }
 
@@ -739,6 +739,13 @@
     }
 
     .news-decree .news-body { padding: 0; }
+
+    .news-decree-wide { margin-top: 18px; }
+
+    .news-decree-wide .news-body {
+      flex: 1;
+      max-width: 1020px;
+    }
 
     .news-decree .news-meta { margin-bottom: 8px; }
 
@@ -1119,8 +1126,6 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
         grid-template-rows: none;
       }
-      .news-side .news-compact:nth-child(3) { grid-column: 1 / -1; }
-      .news-decree { grid-column: 1 / -1; }
     }
 
     @media (max-width: 1040px) {
@@ -1155,8 +1160,6 @@
       .actions .btn { flex: 1 1 0; }
 
       .news-side { grid-template-columns: 1fr; }
-      .news-side .news-compact:nth-child(3) { grid-column: auto; }
-      .news-decree { grid-column: auto; }
 
       .support-panel {
         grid-template-columns: 1fr;
@@ -1343,22 +1346,36 @@
         </div>
 
         <div class="news-grid">
-          <article class="news news-lead news-lead--shrimp">
+          <article class="news news-lead news-lead--photo">
             <div class="news-media">
-              <img src="/images/chips-king-shrimp.jpg" width="800" height="600" alt="Кот Чипс свернулся креветкой и уснул на подушке под белым пледом" loading="lazy" decoding="async">
-              <span class="news-tag">Досуг</span>
+              <img src="/images/chips-king-judges.jpg" width="800" height="600" alt="Кот Чипс лежит на чёрном кожаном кресле и смотрит исподлобья, оценивая подданных" loading="lazy" decoding="async">
+              <span class="news-tag">Двор</span>
             </div>
             <div class="news-body">
               <div class="news-meta">
                 <time datetime="2026-12-17">17 декабря 2026</time>
-                <span>Выпуск № 2</span>
+                <span>Выпуск № 3</span>
               </div>
-              <h3>Король креветится: Чипс I свернулся в идеальную креветку</h3>
-              <p>Его Величество удалился в спальню Тронограда и принял фирменную позу креветки: лапы поджаты, хвост обёрнут, глаза закрыты. Придворные летописцы подтвердили: это не просто сон, а государственное дело первостепенной важности. Подданным велено не шуметь и охранять королевский покой.</p>
+              <h3>Подходить по одному: король оценивает подданных</h3>
+              <p>Его Величество занял чёрный кожаный трон в приёмной и открыл личный приём подданных. Подходить велено строго по одному, с полной миской и без лишних вопросов: король лично оценивает каждого. Придворные уверяют, что этот тяжёлый взгляд означает не гнев, а глубокие размышления о судьбах королевства — но на всякий случай лучше не задерживаться.</p>
             </div>
           </article>
 
           <div class="news-side">
+            <article class="news news-compact">
+              <div class="news-thumb">
+                <img src="/images/chips-king-shrimp.jpg" width="800" height="600" alt="Кот Чипс свернулся креветкой и уснул на подушке под белым пледом" loading="lazy" decoding="async">
+              </div>
+              <div class="news-body">
+                <div class="news-meta">
+                  <time datetime="2026-12-17">17 декабря 2026</time>
+                  <span>Досуг</span>
+                </div>
+                <h3>Король креветится: Чипс I свернулся в идеальную креветку</h3>
+                <p>Его Величество удалился в спальню и принял фирменную позу креветки: лапы поджаты, хвост обёрнут, глаза закрыты. Придворные летописцы подтвердили: это не просто сон, а государственное дело.</p>
+              </div>
+            </article>
+
             <article class="news news-compact">
               <div class="news-thumb">
                 <img src="/images/chips-king-throne.jpg" width="800" height="500" alt="Кот Чипс в короне и мантии на золотом троне на балконе дворца, внизу — подданные и королевская стража" loading="lazy" decoding="async">
@@ -1400,28 +1417,28 @@
                 <p>Королевские географы подтвердили: страна простирается во все стороны, докуда хватает королевского взгляда. Соседи уже готовят поздравления и корм.</p>
               </div>
             </article>
-
-            <article class="news news-decree">
-              <div class="decree-seal" aria-hidden="true">
-                <svg viewBox="0 0 64 50" fill="none">
-                  <path d="M9 37 5 13l14 10L32 5l13 18 14-10-4 24H9Z" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
-                  <path d="M11 43h42" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
-                  <circle cx="5" cy="11" r="3.2" fill="currentColor"/>
-                  <circle cx="32" cy="4" r="3.2" fill="currentColor"/>
-                  <circle cx="59" cy="11" r="3.2" fill="currentColor"/>
-                </svg>
-              </div>
-              <div class="news-body">
-                <div class="news-meta">
-                  <span>Указ дня</span>
-                  <span>№ 4</span>
-                </div>
-                <h3>Миска должна быть полной до первого мяу</h3>
-                <p>Его Величество напоминает: корм подаётся вовремя, ласка — по первому требованию, а лучше заранее. Особо отличившимся подданным разрешено почесать за королевским ухом.</p>
-              </div>
-            </article>
           </div>
         </div>
+
+        <article class="news news-decree news-decree-wide">
+          <div class="decree-seal" aria-hidden="true">
+            <svg viewBox="0 0 64 50" fill="none">
+              <path d="M9 37 5 13l14 10L32 5l13 18 14-10-4 24H9Z" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M11 43h42" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="5" cy="11" r="3.2" fill="currentColor"/>
+              <circle cx="32" cy="4" r="3.2" fill="currentColor"/>
+              <circle cx="59" cy="11" r="3.2" fill="currentColor"/>
+            </svg>
+          </div>
+          <div class="news-body">
+            <div class="news-meta">
+              <span>Указ дня</span>
+              <span>№ 4</span>
+            </div>
+            <h3>Миска должна быть полной до первого мяу</h3>
+            <p>Его Величество напоминает: корм подаётся вовремя, ласка — по первому требованию, а лучше заранее. Особо отличившимся подданным разрешено почесать за королевским ухом.</p>
+          </div>
+        </article>
       </section>
 
       <section class="support" id="support" aria-labelledby="support-title">
