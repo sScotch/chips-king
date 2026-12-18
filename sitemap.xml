@@ -4,7 +4,7 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://kingchips.ru/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://kingchips.ru/"/>
@@ -19,6 +19,11 @@
       <image:loc>https://kingchips.ru/images/chips-king-shrimp.jpg</image:loc>
       <image:title>Король креветится: кот Чипс свернулся креветкой</image:title>
       <image:caption>Кот Чипс свернулся в позу креветки и уснул на подушке под белым пледом</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://kingchips.ru/images/chips-king-window.jpg</image:loc>
+      <image:title>Король всё видит: кот Чипс проводит проверку с подоконника</image:title>
+      <image:caption>Кот Чипс сидит на белом подоконнике и с большими круглыми глазами смотрит вниз</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://kingchips.ru/images/chips-king-judges.jpg</image:loc>
@@ -41,7 +46,7 @@
   </url>
   <url>
     <loc>https://kingchips.ru/en/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://kingchips.ru/"/>
@@ -56,6 +61,11 @@
       <image:loc>https://kingchips.ru/images/chips-king-shrimp.jpg</image:loc>
       <image:title>The King Is Shrimping: Chips the cat curled up like a shrimp</image:title>
       <image:caption>Chips the cat curled up in a shrimp pose, asleep on a pillow under a white blanket</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://kingchips.ru/images/chips-king-window.jpg</image:loc>
+      <image:title>The King Sees Everything: Chips the cat inspects his subjects from the windowsill</image:title>
+      <image:caption>Chips the cat sitting on a white windowsill, looking down with huge round eyes</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://kingchips.ru/images/chips-king-judges.jpg</image:loc>
@@ -78,7 +88,7 @@
   </url>
   <url>
     <loc>https://kingchips.ru/archive/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://kingchips.ru/archive/"/>
@@ -87,7 +97,7 @@
   </url>
   <url>
     <loc>https://kingchips.ru/en/archive/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://kingchips.ru/archive/"/>
