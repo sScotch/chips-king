@@ -4,7 +4,7 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://kingchips.ru/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://kingchips.ru/"/>
@@ -19,6 +19,11 @@
       <image:loc>https://kingchips.ru/images/chips-king-shrimp.jpg</image:loc>
       <image:title>Король креветится: кот Чипс свернулся креветкой</image:title>
       <image:caption>Кот Чипс свернулся в позу креветки и уснул на подушке под белым пледом</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://kingchips.ru/images/chips-king-diplomacy.jpg</image:loc>
+      <image:title>Король показал язык: официальный ответ Его Величества</image:title>
+      <image:caption>Кот Чипс лежит на бежевом пледе, прищурив жёлтые глаза и высунув розовый язык</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://kingchips.ru/images/chips-king-licks.jpg</image:loc>
@@ -56,7 +61,7 @@
   </url>
   <url>
     <loc>https://kingchips.ru/en/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://kingchips.ru/"/>
@@ -71,6 +76,11 @@
       <image:loc>https://kingchips.ru/images/chips-king-shrimp.jpg</image:loc>
       <image:title>The King Is Shrimping: Chips the cat curled up like a shrimp</image:title>
       <image:caption>Chips the cat curled up in a shrimp pose, asleep on a pillow under a white blanket</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://kingchips.ru/images/chips-king-diplomacy.jpg</image:loc>
+      <image:title>The King Has Spoken: His Official Answer Is a Pink Tongue</image:title>
+      <image:caption>Chips the cat lying on a beige blanket, narrowing his yellow eyes and sticking out his pink tongue</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://kingchips.ru/images/chips-king-licks.jpg</image:loc>
@@ -108,7 +118,7 @@
   </url>
   <url>
     <loc>https://kingchips.ru/archive/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://kingchips.ru/archive/"/>
@@ -117,7 +127,7 @@
   </url>
   <url>
     <loc>https://kingchips.ru/en/archive/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://kingchips.ru/archive/"/>
